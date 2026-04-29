@@ -1,0 +1,400 @@
+openapi: 3.0.3
+info:
+  title: VIPNews Daily Global News Push API
+  version: 1.0.0
+  description: 用户新闻偏好、设备注册、每日摘要查询接口（当前仅支持微信小程序）
+servers:
+  - url: https://api.vipnews.example.com
+tags:
+  - name: Auth
+  - name: NewsPreference
+  - name: PushDevice
+  - name: DailyDigest
+
+paths:
+  /api/v1/auth/miniapp-login:
+    post:
+      tags: [Auth]
+      summary: 小程序登录并获取JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MiniappLoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MiniappLoginResponse'
+
+  /api/v1/news/preferences:
+    get:
+      tags: [NewsPreference]
+      summary: 查询用户新闻偏好
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPreferenceResponse'
+    put:
+      tags: [NewsPreference]
+      summary: 更新用户新闻偏好
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePreferenceRequest'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommonResponse'
+
+  /api/v1/push/register-device:
+    post:
+      tags: [PushDevice]
+      summary: 注册设备推送 token
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDeviceRequest'
+      responses:
+        '200':
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommonResponse'
+
+  /api/v1/push/subscribe-config:
+    get:
+      tags: [PushDevice]
+      summary: 获取小程序订阅消息模板配置
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetSubscribeConfigResponse'
+
+  /api/v1/push/unregister-device:
+    post:
+      tags: [PushDevice]
+      summary: 注销设备推送 token
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnregisterDeviceRequest'
+      responses:
+        '200':
+          description: Unregistered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommonResponse'
+
+  /api/v1/push/send-now:
+    post:
+      tags: [PushDevice]
+      summary: 立即触发一次小程序订阅消息发送
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Triggered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendNowResponse'
+
+  /api/v1/news/daily-digest:
+    get:
+      tags: [DailyDigest]
+      summary: 查询用户某日摘要
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+            example: '2026-04-21'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDailyDigestResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    CommonResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 0
+        message:
+          type: string
+          example: success
+        requestId:
+          type: string
+          example: req_123456
+      required: [code, message]
+
+    GetPreferenceResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/NewsPreference'
+
+    MiniappLoginRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        nickname:
+          type: string
+        avatarUrl:
+          type: string
+      required: [code]
+
+    MiniappLoginData:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        expiresIn:
+          type: string
+          example: 7d
+        user:
+          type: object
+          properties:
+            userId:
+              type: integer
+            nickname:
+              type: string
+              nullable: true
+            avatarUrl:
+              type: string
+              nullable: true
+
+    MiniappLoginResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/MiniappLoginData'
+
+    UpdatePreferenceRequest:
+      type: object
+      properties:
+        categories:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [tech, finance, world, sports, entertainment, health, ai]
+        language:
+          type: string
+          enum: [zh-CN, en-US]
+        timezone:
+          type: string
+          example: Asia/Shanghai
+        pushTimes:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            type: string
+            pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: ['08:00', '17:00']
+        pushIntervalHours:
+          type: integer
+          minimum: 0
+          maximum: 24
+          example: 8
+        enabled:
+          type: boolean
+      required: [categories, language, timezone, pushTimes, pushIntervalHours, enabled]
+
+    NewsPreference:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+        language:
+          type: string
+        timezone:
+          type: string
+        pushTimes:
+          type: array
+          items:
+            type: string
+        pushIntervalHours:
+          type: integer
+        pushTime:
+          type: string
+          description: 兼容字段，等于 pushTimes 的第一项
+        lastPushedAt:
+          type: string
+          format: date-time
+          nullable: true
+        enabled:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+
+    RegisterDeviceRequest:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: [miniapp]
+        deviceToken:
+          type: string
+        appVersion:
+          type: string
+        osVersion:
+          type: string
+      required: [platform, deviceToken]
+
+    UnregisterDeviceRequest:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: [miniapp]
+        deviceToken:
+          type: string
+      required: [platform, deviceToken]
+
+    DailyDigestItem:
+      type: object
+      properties:
+        title:
+          type: string
+        summary:
+          type: string
+        sourceName:
+          type: string
+        sourceUrl:
+          type: string
+          format: uri
+        category:
+          type: string
+        region:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+      required: [title, summary, sourceName, sourceUrl, category, publishedAt]
+
+    DailyDigest:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        generatedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyDigestItem'
+
+    GetDailyDigestResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/DailyDigest'
+
+    SendNowResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        reason:
+          type: string
+          nullable: true
+        sent:
+          type: integer
+        error:
+          type: string
+          nullable: true
+
+    SendNowResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/SendNowResult'
+
+    SubscribeConfig:
+      type: object
+      properties:
+        templateId:
+          type: string
+        page:
+          type: string
+        configured:
+          type: boolean
+      required: [templateId, page, configured]
+
+    GetSubscribeConfigResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/SubscribeConfig'

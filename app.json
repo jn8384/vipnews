@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/messages/index",
+    "pages/preferences/index",
+    "pages/webview/index",
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "VIPNews",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/preferences/index",
+        "text": "偏好"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,23 @@
+.container { padding: 24rpx; background: #f5f6fa; min-height: 100vh; }
+.section { background: #fff; border-radius: 12rpx; padding: 20rpx; margin-bottom: 16rpx; }
+.title { font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 14rpx; }
+.row { display: flex; align-items: center; margin-bottom: 10rpx; gap: 12rpx; font-size: 26rpx; color: #444; }
+.value { font-size: 28rpx; color: #1677ff; }
+.input { border: 1px solid #ddd; border-radius: 8rpx; padding: 12rpx; font-size: 26rpx; }
+.input-row { display: flex; align-items: center; gap: 12rpx; }
+.flex-1 { flex: 1; }
+.tip { font-size: 22rpx; color: #888; margin-top: 14rpx; margin-bottom: 10rpx; }
+.chips { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.chip { padding: 8rpx 14rpx; border-radius: 999rpx; font-size: 24rpx; }
+.chip-recommend { background: #f1f5ff; color: #315efb; border: 1px solid #dbe5ff; }
+.chip-selected { background: #ecfdf3; color: #1f8b4c; border: 1px solid #c6f1d8; }
+.selected-list { display: flex; flex-direction: column; gap: 10rpx; }
+.selected-item { display: flex; justify-content: space-between; align-items: center; gap: 12rpx; }
+.input-row picker { flex: 1; }
+.drag-hint { font-size: 22rpx; color: #999; }
+.dragging-item { opacity: 0.75; transform: scale(1.01); }
+.drag-over-item { outline: 2rpx dashed #1677ff; border-radius: 10rpx; }
+.phone-btn { margin-top: 14rpx; }
+.subscribe-btn { margin-top: 12rpx; }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+.save-btn { margin-top: 24rpx; }

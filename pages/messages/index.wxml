@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="header">
+    <view>日期：{{date}}</view>
+    <view>生成时间：{{generatedAt}}</view>
+  </view>
+
+  <view class="tags" wx:if="{{categories.length > 1}}">
+    <view
+      class="tag {{activeCategory===item ? 'tag-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-category="{{item}}"
+      bindtap="onSelectCategoryTap"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view wx:if="{{statusText}}" class="center-mask">
+    <view class="center-card">{{statusText}}</view>
+  </view>
+
+  <view wx:if="{{!filteredItems.length && !loading}}" class="empty">当前分类暂无消息</view>
+
+  <view class="card" wx:for="{{filteredItems}}" wx:key="index">
+    <view class="title">{{item.title}}</view>
+    <view class="summary">{{item.summary}}</view>
+    <view class="meta">{{item.category}} · {{item.sourceName}}</view>
+  </view>
+
+  <view class="fab-group">
+    <view class="fab fab-second" bindtap="onMoreInfoTap">
+      <text class="fab-icon">＋</text>
+    </view>
+    <view class="fab" bindtap="onReloadTap">
+      <text class="fab-icon">↻</text>
+    </view>
+  </view>
+</view>

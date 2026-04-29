@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="section">
+    <view class="title">新闻类型</view>
+    <view class="input-row">
+      <input class="input flex-1" value="{{categoryInput}}" bindinput="onCategoryInput" placeholder="输入你关注的新闻分类，例如：半导体" />
+      <button size="mini" bindtap="onAddCategoryTap">添加</button>
+    </view>
+    <view class="tip">推荐分类（点击快速添加）</view>
+    <view class="chips">
+      <view
+        class="chip chip-recommend"
+        wx:for="{{recommendedCategories}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onTapRecommendedCategory"
+      >
+        {{item}}
+      </view>
+    </view>
+    <view class="tip">已选分类（点击删除）</view>
+    <view class="selected-list">
+      <view
+        class="selected-item {{draggingIndex===index?'dragging-item':''}} {{dragOverIndex===index && draggingIndex!==index?'drag-over-item':''}}"
+        wx:for="{{selectedCategories}}"
+        wx:key="*this"
+        data-index="{{index}}"
+        bindlongpress="onDragStart"
+        bindtouchmove="onDragMove"
+        bindtouchend="onDragEnd"
+        bindtouchcancel="onDragEnd"
+      >
+        <view class="chip chip-selected" data-value="{{item}}" bindtap="onRemoveCategory">{{item}} ×</view>
+        <view class="drag-hint">长按拖动</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="title">推送时间</view>
+    <view class="input-row">
+      <picker mode="time" value="{{pushTimePickerValue}}" bindchange="onPushTimeChange">
+        <view class="value">{{pushTimePickerValue}}</view>
+      </picker>
+      <button size="mini" bindtap="onAddPushTime">添加时间</button>
+    </view>
+    <view class="tip">已设置时间（点击删除）</view>
+    <view class="chips">
+      <view class="chip chip-selected" wx:for="{{pushTimes}}" wx:key="*this" data-value="{{item}}" bindtap="onRemovePushTime">
+        {{item}} ×
+      </view>
+    </view>
+    <view class="tip">间隔推送</view>
+    <picker mode="selector" range="{{intervalOptions}}" value="{{intervalOptionIndex}}" bindchange="onIntervalChange">
+      <view class="value">{{intervalOptions[intervalOptionIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="title">手机号</view>
+    <view class="value">{{phoneNumber || "未授权手机号"}}</view>
+    <button class="phone-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber" loading="{{loading}}">
+      微信授权手机号
+    </button>
+  </view>
+
+  <view class="section row-between">
+    <view class="title">开启每日推送</view>
+    <switch checked="{{enabled}}" bindchange="onEnabledChange" />
+  </view>
+
+  <view class="section">
+    <view class="title">微信订阅消息</view>
+    <view class="tip">{{subscribeConfigured ? "已配置模板，可发起授权" : "未配置模板ID，请联系管理员配置服务端环境变量"}}</view>
+    <button
+      class="subscribe-btn"
+      type="primary"
+      plain="{{!subscribeConfigured}}"
+      disabled="{{!subscribeConfigured || loading}}"
+      loading="{{loading}}"
+      bindtap="onAuthorizeSubscribeTap"
+    >
+      授权订阅并测试推送
+    </button>
+  </view>
+
+  <button class="save-btn" type="primary" loading="{{loading}}" bindtap="onSaveTap">保存设置</button>
+</view>

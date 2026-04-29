@@ -1,0 +1,47 @@
+.container { padding: 24rpx; background: #f5f6fa; min-height: 100vh; }
+.header { color: #666; font-size: 22rpx; margin-bottom: 16rpx; }
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.tags { display: flex; flex-wrap: wrap; gap: 10rpx; margin-bottom: 16rpx; }
+.tag { background: #eef4ff; color: #2b5bd7; border: 1px solid #d9e5ff; border-radius: 999rpx; padding: 6rpx 14rpx; font-size: 22rpx; }
+.tag-active { background: #1677ff; color: #fff; border-color: #1677ff; }
+.card { background: #fff; border-radius: 12rpx; padding: 20rpx; margin-bottom: 16rpx; }
+.title { font-size: 30rpx; color: #222; font-weight: 600; margin-bottom: 10rpx; }
+.summary { font-size: 26rpx; color: #444; line-height: 1.6; margin-bottom: 10rpx; }
+.meta { font-size: 22rpx; color: #888; }
+.empty { color: #999; text-align: center; margin-top: 80rpx; }
+.center-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.center-card {
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 28rpx;
+  padding: 20rpx 30rpx;
+  border-radius: 12rpx;
+}
+.fab-group {
+  position: fixed;
+  right: 28rpx;
+  bottom: 88rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.fab {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  background: #1677ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(22, 119, 255, 0.35);
+}
+.fab-second { background: #00a870; }
+.fab-icon { color: #fff; font-size: 42rpx; font-weight: 600; }

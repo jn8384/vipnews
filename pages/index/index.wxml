@@ -1,0 +1,4 @@
+<view class="container">
+  <view class="title">VIPNews</view>
+  <view class="desc">请通过底部 Tab 使用「偏好设置」与「消息查看」。</view>
+</view>
